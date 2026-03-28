@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>BlackBerry.bhai · Secure Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   BLACKBERRY.BHAI · SECURE NETWORK · IPNOTEC CORP v4.0
+   BB MODE: Black bg + exact spec neon colors by model
+   MONOCHROME MODE: Rich grey palette, no hues
+   CIN: U63122KA2026OPC214615 · Bengaluru · 2026
+══════════════════════════════════════════════════════ */
+
+:root {
+  --bg:       #0a0a0a;
+  --s0:       #080808;
+  --s1:       #0d0d0d;
+  --s2:       #111111;
+  --s3:       #161616;
+  --b1:       #1c1c1c;
+  --b2:       #2a2a2a;
+  --txt:      #dedede;
+  --txt-mid:  #808080;
+  --txt-dim:  #3e3e3e;
+  --acc:      #1a6fff;
+  --acc-d:    rgba(26,111,255,0.10);
+  --acc-g:    rgba(26,111,255,0.28);
+  --ok:       #34c759;
+  --danger:   #ff3b3b;
+  --fn-mono:  'IBM Plex Mono','Courier New',monospace;
+  --fn-disp:  'Rajdhani',sans-serif;
+  --chat-txt: #dedede;
+  --model-col: #1a6fff;
+}
+
+/* ══ BB MODE — Black bg, exact VIBGYOR spec hex per model ══ */
+html.bb-mode {
+  --bg:       #000000;
+  --s0:       #030303;
+  --s1:       #000000;
+  --s2:       #050505;
+  --s3:       #0a0a0a;
+  --b1:       #1a1a1a;
+  --b2:       #2b2b2b;
+  --txt:      #ffffff;
+  --txt-mid:  #aaaaaa;
+  --txt-dim:  #444444;
+  --acc:      var(--model-col);
+  --acc-d:    rgba(255,255,255,0.08);
+  --acc-g:    rgba(255,255,255,0.22);
+  --ok:       #34c759;
+  --danger:   #ff3b3b;
+  --chat-txt: #ffffff;
+}
+html.bb-mode .shell::before { background: var(--model-col); box-shadow: 0 0 18px var(--model-col),0 0 40px rgba(255,255,255,0.06); }
+html.bb-mode .frame-wrap { border-color: var(--model-col) !important; box-shadow: 0 0 28px var(--model-col),inset 0 0 18px rgba(255,255,255,0.03) !important; }
+html.bb-mode .chat-who { color: var(--model-col) !important; }
+html.bb-mode .key { background: linear-gradient(to bottom,#111,#060606); border-color:#222; }
+html.bb-mode .k-letter { color:#bbb; }
+html.bb-mode .key:active { background:#0e0e0e; }
+html.bb-mode .dtab.on { color: var(--model-col); background:rgba(255,255,255,0.04); border-bottom-color: var(--model-col); }
+html.bb-mode .send-btn { border-color: var(--model-col); color: var(--model-col); background:transparent; }
+html.bb-mode .send-btn:active { background: var(--model-col); color:#000; }
+html.bb-mode .mem-btn.active { background:rgba(255,255,255,0.08); border-color: var(--model-col); color: var(--model-col); }
+html.bb-mode .others-bbl { background:#000 !important; border-color:#333 !important; color:#fff !important; }
+html.bb-mode body::after { background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.006) 3px,rgba(255,255,255,.006) 4px); }
+html.bb-mode .bb-disp { background:linear-gradient(135deg,#000 0%,#020202 100%); box-shadow:inset 0 0 20px rgba(0,0,0,0.95); }
+html.bb-mode .bhai { color:#ff7f00 !important; }
+html.bb-mode .dir-card.you { border-color: var(--model-col) !important; }
+html.bb-mode .bb-btn { color: var(--model-col); border-color: var(--model-col); }
+html.bb-mode .pdot.done { background: var(--model-col); border-color: var(--model-col); box-shadow:0 0 5px var(--model-col); }
+html.bb-mode .step-dot { background: var(--model-col); box-shadow:0 0 6px var(--model-col); }
+html.bb-mode .sb-tag { color: var(--model-col); border-color: rgba(255,255,255,.2); }
+html.bb-mode .otp-b.done { border-color: var(--model-col); box-shadow:0 0 10px var(--model-col); }
+html.bb-mode .f-row:focus-within { border-color: var(--model-col); box-shadow:0 0 0 2px rgba(255,255,255,0.06); }
+html.bb-mode .caret { background: var(--model-col); }
+html.bb-mode .key.fn.enter .k-letter { color: var(--model-col); }
+
+/* ══ MONOCHROME MODE — Rich grey palette, zero hue ══ */
+html.mono-mode {
+  --bg:       #1c1c1c;
+  --s0:       #141414;
+  --s1:       #1a1a1a;
+  --s2:       #202020;
+  --s3:       #262626;
+  --b1:       #333333;
+  --b2:       #444444;
+  --txt:      #e8e8e8;
+  --txt-mid:  #9a9a9a;
+  --txt-dim:  #555555;
+  --acc:      #c0c0c0;
+  --acc-d:    rgba(192,192,192,0.10);
+  --acc-g:    rgba(192,192,192,0.22);
+  --ok:       #aaaaaa;
+  --danger:   #888888;
+  --chat-txt: #d0d0d0;
+}
+html.mono-mode .shell::before { background:#888; box-shadow:none; }
+html.mono-mode .frame-wrap { border-color:#555 !important; box-shadow:0 0 6px rgba(180,180,180,0.18) !important; }
+html.mono-mode .chat-bbl { color:#c0c0c0 !important; }
+html.mono-mode .chat-msg.out .chat-bbl { background:#282828 !important; color:#e8e8e8 !important; border-color:#444 !important; }
+html.mono-mode .chat-bbl.others-bbl { background:#141414 !important; color:#9a9a9a !important; border-color:#444 !important; }
+html.mono-mode .chat-who { color:#666 !important; }
+html.mono-mode .key { background:#181818 !important; border-color:#333 !important; }
+html.mono-mode .k-letter { color:#888 !important; }
+html.mono-mode .key:active { background:#222 !important; }
+html.mono-mode .compose-txt { color:#b0b0b0 !important; }
+html.mono-mode .caret { background-color:#a0a0a0 !important; }
+html.mono-mode .send-btn { border-color:#888; color:#aaa; background:transparent; }
+html.mono-mode .send-btn:active { background:#555; color:#fff; }
+html.mono-mode .mem-btn.active { background:#222; border-color:#888; color:#ccc; }
+html.mono-mode .dtab.on { color:#ccc; background:rgba(255,255,255,0.04); border-bottom-color:#888; }
+html.mono-mode .bb-disp { background:linear-gradient(135deg,#181818 0%,#141414 100%); }
+html.mono-mode .bhai { color:#999 !important; animation:none !important; }
+html.mono-mode body::after { display:none; }
+html.mono-mode .boot-logo em { color:#888; }
+html.mono-mode .boot-bar { background:#888; box-shadow:none; }
+html.mono-mode .pdot.done { background:#888; border-color:#888; box-shadow:none; }
+html.mono-mode .ipnotec-brand { color:#888 !important; text-shadow:none !important; }
+html.mono-mode .dir-card.you { border-color:#666 !important; }
+html.mono-mode .dir-mod { color:#888 !important; }
+html.mono-mode .dstat-dot { background:#777 !important; box-shadow:none !important; }
+html.mono-mode .bb-btn { color:#b0b0b0; border-color:#555; }
+html.mono-mode .sb-tag { color:#999; border-color:#444; }
+html.mono-mode .mode-pill { background:#222; }
+html.mono-mode .mpill-opt.on { background:#444; color:#fff; }
+
+/* ══ GLOBAL ══ */
+*,*::before,*::after { margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent; }
+html,body { width:100%;height:100%;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--fn-mono);color:var(--txt);transition:background-color 0.3s,color 0.3s; }
+body::after { content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 4px); }
+
+/* ── SHELL ── */
+.shell {
+  position:relative;width:100%;max-width:430px;height:100%;max-height:932px;
+  background:var(--bg);display:flex;flex-direction:column;overflow:hidden;
+  border-left:1px solid #111;border-right:1px solid #111;
+}
+.shell::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--acc);box-shadow:0 0 14px var(--acc-g),0 0 30px var(--acc-d);z-index:100;
+  transition:background 0.5s,box-shadow 0.5s;
+}
+
+/* ── FRAME GLOW (auto-on after OTP, no button) ── */
+.frame-wrap {
+  position:fixed;inset:20px;border:2px solid transparent;
+  transition:border-color 0.6s,box-shadow 0.6s;
+  z-index:99;pointer-events:none;border-radius:10px;
+}
+.frame-wrap.on { border-color:#1a6fff;box-shadow:0 0 22px rgba(26,111,255,0.5),inset 0 0 18px rgba(26,111,255,0.08); }
+
+/* ── STATUS BAR ── */
+.sbar { height:44px;flex-shrink:0;background:#000;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:50; }
+.sb-brand { font-family:var(--fn-disp);font-size:.88rem;font-weight:700;letter-spacing:.16em;color:#fff; }
+.sb-brand em { font-style:normal; color:var(--acc); }
+.sb-r { display:flex;align-items:center;gap:8px; }
+.sb-tag { display:none;font-size:.44rem;letter-spacing:.1em;color:var(--acc);border:1px solid rgba(26,111,255,.25);padding:2px 7px;font-weight:700;text-transform:uppercase; }
+.sb-tag.vis { display:block; }
+.sb-signal { display:flex;align-items:flex-end;gap:2px;height:13px; }
+.sb-signal span { width:3px;background:var(--txt-dim);border-radius:1px; }
+.sb-signal span:nth-child(1){height:4px}
+.sb-signal span:nth-child(2){height:7px}
+.sb-signal span:nth-child(3){height:10px;background:var(--acc)}
+.sb-signal span:nth-child(4){height:13px;background:var(--acc)}
+.sb-clock { font-size:.58rem;font-weight:500;color:var(--txt-mid);letter-spacing:.08em; }
+.sb-back { display:none;background:transparent;border:1px solid var(--b1);color:var(--txt-mid);font-family:var(--fn-mono);font-size:.46rem;letter-spacing:.1em;cursor:pointer;padding:4px 8px;text-transform:uppercase;transition:all .2s; }
+.sb-back.vis { display:block; }
+.sb-back:active { border-color:var(--acc);color:var(--acc); }
+
+/* ── MODE PILL — minimal, inside sbar right cluster ── */
+.mode-pill { display:flex;border:1px solid var(--b2);border-radius:3px;overflow:hidden;background:var(--s1); }
+.mpill-opt { padding:3px 7px;font-size:.38rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-dim);cursor:pointer;transition:all .2s;font-family:var(--fn-mono); }
+.mpill-opt.on { background:var(--acc-d);color:var(--txt);border-bottom:1.5px solid var(--acc); }
+
+/* ── PROGRESS DOTS ── */
+.prog-row { flex-shrink:0;display:none;align-items:center;justify-content:center;gap:8px;height:22px;background:var(--s0);border-bottom:1px solid var(--b1); }
+.prog-row.vis { display:flex; }
+.pdot { width:6px;height:6px;border-radius:50%;background:var(--s3);border:1px solid var(--b1);transition:all .35s; }
+.pdot.done { background:var(--acc);border-color:var(--acc);box-shadow:0 0 5px var(--acc); }
+.pdot.active { background:var(--b2);border-color:var(--txt-dim); }
+
+/* ── MAIN ── */
+.main { flex:1;position:relative;overflow:hidden;min-height:0; }
+.screen { position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .28s ease;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg); }
+.screen.active { opacity:1;pointer-events:all; }
+
+/* ── BOOT ── */
+#s-boot { display:flex;align-items:center;justify-content:center; }
+.boot-inner { display:flex;flex-direction:column;align-items:center; }
+.boot-logo { font-family:var(--fn-disp);font-size:2.8rem;font-weight:700;letter-spacing:.06em;color:#fff;line-height:1; }
+.boot-logo em { color:var(--acc);font-style:normal; }
+.boot-sub { margin-top:6px;font-size:.44rem;letter-spacing:.32em;color:var(--txt-dim);text-transform:uppercase; }
+.boot-track { margin-top:40px;width:160px;height:2px;background:var(--s3);position:relative;overflow:hidden; }
+.boot-bar { position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--acc);box-shadow:0 0 10px var(--acc-g); }
+.boot-ver { margin-top:14px;font-size:.42rem;letter-spacing:.2em;color:var(--txt-dim);text-transform:uppercase; }
+
+/* ── AUTH PAD ── */
+.apad { padding:22px 20px 30px;display:flex;flex-direction:column;min-height:100%; }
+.step-lbl { display:inline-flex;align-items:center;gap:7px;font-size:.46rem;letter-spacing:.2em;color:var(--txt-dim);text-transform:uppercase;margin-bottom:12px; }
+.step-dot { width:5px;height:5px;background:var(--acc);box-shadow:0 0 5px var(--acc);flex-shrink:0; }
+.sc-title { font-family:var(--fn-disp);font-size:1.6rem;font-weight:700;letter-spacing:.05em;color:#fff;line-height:1.15;margin-bottom:5px; }
+.sc-sub { font-size:.6rem;color:var(--txt-mid);letter-spacing:.04em;line-height:1.75;margin-bottom:24px; }
+
+/* ── BB PHONE FIELD HIGHLIGHT ── */
+.bb-phone-label { font-family:var(--fn-disp);font-size:1rem;font-weight:700;letter-spacing:.1em;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:8px; }
+.bb-phone-label .ph-icon { font-size:1.1rem; }
+.bb-phone-label .ph-badge { font-size:.4rem;letter-spacing:.12em;background:var(--acc-d);border:1px solid var(--acc);color:var(--acc);padding:2px 8px;text-transform:uppercase;font-family:var(--fn-mono); }
+
+/* ── FIELD ── */
+.bb-field { display:flex;flex-direction:column;gap:5px;margin-bottom:12px; }
+.f-lbl { font-size:.46rem;letter-spacing:.2em;color:var(--txt-dim);text-transform:uppercase; }
+.f-row { display:flex;align-items:stretch;border:1px solid var(--b1);background:var(--s1);min-height:52px;transition:border-color .2s,box-shadow .2s; }
+.f-row:focus-within { border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-d); }
+.f-pre { padding:0 10px;font-size:.72rem;font-weight:500;color:var(--txt-dim);border-right:1px solid var(--b1);display:flex;align-items:center;flex-shrink:0;background:var(--s0);user-select:none; }
+.f-inp { flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:var(--fn-mono);font-size:.92rem;font-weight:500;letter-spacing:.06em;padding:0 12px;min-width:0;caret-color:var(--acc);user-select:text;-webkit-user-select:text; }
+.f-inp::placeholder { color:var(--txt-dim);font-size:.65rem;font-weight:400; }
+.f-sel { flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:var(--fn-mono);font-size:.78rem;padding:0 12px;cursor:pointer;-webkit-appearance:none; }
+.f-sel option { background:#111;color:#fff; }
+.f-sel optgroup { background:#000;color:#555;font-size:.65rem; }
+
+/* Global dial code select */
+.dial-sel { width:90px;background:var(--s0);border:none;border-right:1px solid var(--b1);outline:none;color:var(--txt-mid);font-family:var(--fn-mono);font-size:.72rem;padding:0 8px;cursor:pointer;-webkit-appearance:none;flex-shrink:0; }
+.dial-sel option { background:#111; }
+
+/* ── BUTTON ── */
+.bb-btn { display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;background:var(--s1);border:1px solid var(--b2);color:var(--acc);font-family:var(--fn-mono);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;-webkit-appearance:none;margin-top:8px; }
+.bb-btn::after { content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--acc-d),transparent);transform:translateX(-200%);transition:transform .6s; }
+.bb-btn:hover::after { transform:translateX(200%); }
+.bb-btn:active { background:var(--acc-d);transform:scale(0.985); }
+.bb-btn:disabled { opacity:.15;pointer-events:none; }
+.bb-btn-dim { color:var(--txt-dim);border-color:var(--b1); }
+
+/* ── CHECKLIST ── */
+.chk { margin-top:16px;border:1px solid var(--b1);background:var(--s0);display:none;flex-direction:column; }
+.chk.open { display:flex; }
+.ci { display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--b1);opacity:.12;transition:opacity .3s; }
+.ci:last-child { border-bottom:none; }
+.ci.run { opacity:.55; }
+.ci.done { opacity:1; }
+.ci-box { width:18px;height:18px;border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.6rem;position:relative;color:transparent; }
+.ci.done .ci-box { border-color:var(--ok);color:var(--ok); }
+.ci-spin { position:absolute;inset:-1px;border:1px solid transparent;border-top-color:var(--acc);border-radius:50%;animation:spin .65s linear infinite;display:none; }
+.ci.run .ci-spin { display:block; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.ci-txt { flex:1;font-size:.6rem;letter-spacing:.05em;color:var(--txt-mid);line-height:1.35; }
+.ci.done .ci-txt { color:var(--txt); }
+.ci-ok { font-size:.6rem;color:transparent;flex-shrink:0; }
+.ci.done .ci-ok { color:var(--ok); }
+
+/* ── TOGGLE ── */
+.tog-row { display:flex;margin-bottom:14px;border:1px solid var(--b1); }
+.tog-opt { flex:1;padding:10px;text-align:center;font-size:.56rem;letter-spacing:.18em;color:var(--txt-dim);text-transform:uppercase;cursor:pointer;transition:all .2s;background:var(--s0); }
+.tog-opt.on { background:var(--acc-d);color:var(--acc);border-bottom:2px solid var(--acc); }
+
+/* ── OTP ── */
+.sms-notif { position:absolute;top:0;left:0;right:0;background:#0a0a0a;border-bottom:1px solid var(--b2);padding:12px 16px;z-index:200;transform:translateY(-100%);transition:transform .4s cubic-bezier(.34,1.3,.64,1); }
+.sms-notif.show { transform:translateY(0); }
+.sms-n-head { font-size:.5rem;letter-spacing:.15em;color:var(--acc);text-transform:uppercase;margin-bottom:3px; }
+.sms-n-body { font-size:.95rem;font-weight:700;letter-spacing:.08em;color:#fff;margin-bottom:2px; }
+.sms-n-sub { font-size:.46rem;color:var(--txt-dim);letter-spacing:.08em; }
+.otp-grid { display:flex;gap:7px;justify-content:center;margin:22px 0 8px; }
+.otp-b { width:44px;height:56px;border:2px solid var(--b1);background:var(--s1);display:flex;align-items:center;justify-content:center;font-family:var(--fn-disp);font-size:1.7rem;font-weight:700;color:var(--txt-dim);transition:all .25s; }
+.otp-b.lit { border-color:var(--b2);color:#fff; }
+.otp-b.done { border-color:var(--acc);box-shadow:0 0 10px var(--acc-g);color:#fff; }
+.otp-b.ok { border-color:var(--ok);box-shadow:0 0 10px rgba(52,199,89,.35);color:#fff; }
+.otp-timer { font-size:.5rem;letter-spacing:.14em;color:var(--txt-dim);text-align:center;text-transform:uppercase;margin-bottom:4px; }
+.otp-timer.hot { color:var(--danger); }
+.otp-auto-bar { width:100%;height:3px;background:var(--b1);margin:8px 0;overflow:hidden; }
+.otp-auto-fill { height:100%;width:0%;background:var(--ok);transition:width 0.05s linear; }
+.otp-auto-txt { font-size:.44rem;text-align:center;color:var(--ok);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px; }
+
+/* ── DEVICE FETCH ── */
+.dev-fetch-card { border:1px solid var(--b1);background:var(--s0);padding:16px;margin-top:14px; }
+.dev-fetch-row { display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--b1);font-size:.6rem; }
+.dev-fetch-row:last-child { border-bottom:none; }
+.dfr-label { color:var(--txt-dim);letter-spacing:.1em;text-transform:uppercase; }
+.dfr-val { color:var(--txt);font-weight:700;letter-spacing:.05em; }
+.dfr-val.colored { color:var(--model-col); }
+.dev-color-swatch { width:14px;height:14px;border-radius:2px;display:inline-block;margin-left:6px;vertical-align:middle;box-shadow:0 0 6px currentColor; }
+
+/* ── HANDLE PREVIEW ── */
+.hp-box { margin-top:16px;padding:16px;border:1px solid var(--b1);background:var(--s0);text-align:center; }
+.hp-label { font-size:.44rem;letter-spacing:.2em;color:var(--txt-dim);text-transform:uppercase;margin-bottom:10px; }
+.hp-name { font-family:var(--fn-disp);font-size:1.2rem;font-weight:700;letter-spacing:.04em;word-break:break-all;transition:all .2s; }
+.hp-h { color:#fff; }
+.hp-m { color:var(--model-col); }
+.hp-c { color:var(--txt-mid); }
+
+/* ── SUBSCRIPTION SCREEN ── */
+#s-sub .apad { justify-content:center; }
+.sub-card { border:1px solid var(--b2);background:var(--s0);padding:24px;position:relative;overflow:hidden;margin-bottom:16px; }
+.sub-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc-g); }
+.sub-price { font-family:var(--fn-disp);font-size:3rem;font-weight:700;color:#fff;line-height:1;margin:8px 0 4px; }
+.sub-price span { font-size:1rem;color:var(--txt-mid);vertical-align:top;margin-top:6px;display:inline-block; }
+.sub-period { font-size:.5rem;letter-spacing:.22em;color:var(--txt-dim);text-transform:uppercase;margin-bottom:16px; }
+.sub-features { display:flex;flex-direction:column;gap:8px;margin-bottom:6px; }
+.sub-feat { display:flex;align-items:center;gap:8px;font-size:.6rem;color:var(--txt-mid);letter-spacing:.04em; }
+.sub-feat::before { content:'✓';color:var(--ok);font-size:.6rem;flex-shrink:0; }
+.sub-label { font-size:.44rem;letter-spacing:.2em;color:var(--txt-dim);text-transform:uppercase;margin-bottom:6px; }
+.sub-secure-note { font-size:.44rem;color:var(--txt-dim);letter-spacing:.06em;text-align:center;margin-top:8px;line-height:1.6; }
+
+/* ── REVEAL ── */
+#s-reveal .apad { justify-content:center;align-items:center;text-align:center; }
+.rev-card { width:100%;border:1px solid var(--b2);background:var(--s0);padding:26px 18px;position:relative;overflow:hidden; }
+.rev-card::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(26,111,255,.05) 0%,transparent 70%);pointer-events:none; }
+.rev-lbl { font-size:.44rem;letter-spacing:.25em;color:var(--txt-dim);text-transform:uppercase;margin-bottom:12px; }
+.rev-un { font-family:var(--fn-disp);font-size:1.85rem;font-weight:700;letter-spacing:.04em;color:#fff;line-height:1.25;min-height:2.5rem;word-break:break-all; }
+.rv-h { color:#fff; }
+.rv-m { color:var(--model-col); }
+.rv-c { color:var(--txt-mid); }
+@keyframes cPop { from{opacity:0;transform:translateY(7px) scale(.75)} to{opacity:1;transform:none} }
+.c-anim { display:inline-block;animation:cPop .28s cubic-bezier(.34,1.56,.64,1) both; }
+.rev-badges { display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:12px; }
+.badge { font-size:.42rem;letter-spacing:.14em;color:var(--txt-dim);border:1px solid var(--b1);padding:3px 8px;text-transform:uppercase; }
+.badge.on { border-color:var(--acc);color:var(--acc); }
+
+/* ══════ HUB SCREEN ══════ */
+#s-hub { display:flex;flex-direction:column;overflow:hidden; }
+
+.bb-disp {
+  flex:1;min-height:0;display:flex;flex-direction:column;
+  border-bottom:2px solid var(--b2);
+  background:linear-gradient(135deg,#0f0f0f 0%,#080808 100%);
+  box-shadow:inset 0 0 20px rgba(0,0,0,0.8);
+}
+.disp-tabs { display:flex;border-bottom:1px solid var(--b1);flex-shrink:0; }
+.dtab { flex:1;padding:8px 4px;text-align:center;font-size:.46rem;letter-spacing:.14em;color:var(--txt-dim);text-transform:uppercase;cursor:pointer;border-right:1px solid var(--b1);transition:all .2s; }
+.dtab:last-child { border-right:none; }
+.dtab.on { color:var(--acc);background:var(--acc-d);border-bottom:2px solid var(--acc); }
+.tab-c { display:none;flex:1;flex-direction:column;min-height:0; }
+.tab-c.on { display:flex; }
+
+/* ── CHAT ── */
+.chat-history { flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 14px 6px;-webkit-overflow-scrolling:touch;min-height:0; }
+.chat-msg { display:flex;flex-direction:column;gap:3px;margin-bottom:10px; }
+.chat-msg.out { align-items:flex-end; }
+.chat-msg.in  { align-items:flex-start; }
+.chat-bbl { padding:8px 11px;font-size:.66rem;line-height:1.5;letter-spacing:.02em;max-width:82%;border:1px solid var(--b1);background:var(--s2);color:var(--txt);transition:color .25s; }
+.chat-msg.out .chat-bbl { background:var(--s3);border-color:var(--b2); }
+.chat-msg.in  .chat-bbl { background:var(--s1);border-color:var(--b1); }
+.chat-who { font-size:.42rem;letter-spacing:.1em;color:var(--txt-dim);text-transform:uppercase; }
+.others-bbl { background:#000 !important;border-color:#333 !important;color:#fff !important; }
+
+/* ── TYPING PREVIEW ── */
+.typing-preview { flex-shrink:0;border-top:1px solid var(--b1);background:var(--s1);padding:7px 14px 6px;min-height:58px;display:flex;flex-direction:column;gap:3px; }
+.tp-who { font-size:.4rem;letter-spacing:.12em;color:var(--txt-dim);text-transform:uppercase; }
+.compose-txt { font-size:.8rem;line-height:1.55;letter-spacing:.03em;color:var(--chat-txt);word-break:break-all;flex:1; }
+.caret { display:inline-block;width:7px;height:1em;background:var(--acc);vertical-align:text-bottom;animation:cblink 1s step-end infinite;margin-left:1px; }
+@keyframes cblink { 50%{opacity:0} }
+
+/* ── COMPOSE FOOTER ── */
+.compose-footer { flex-shrink:0;border-top:1px solid var(--b1); }
+.member-sel-row { display:flex;gap:5px;padding:5px 12px;border-bottom:1px solid var(--b1);background:var(--s0);align-items:center; }
+.member-sel-lbl { font-size:.38rem;letter-spacing:.14em;color:var(--txt-dim);text-transform:uppercase;margin-right:4px;flex-shrink:0; }
+.mem-btn { flex:1;padding:4px 5px;background:var(--s1);border:1px solid var(--b2);color:var(--txt-mid);cursor:pointer;border-radius:2px;font-size:.42rem;font-weight:600;transition:all .2s;text-transform:uppercase;font-family:var(--fn-mono); }
+.mem-btn.active { background:var(--acc-d);border-color:var(--acc);color:var(--acc); }
+.compose-bar { display:flex;justify-content:space-between;align-items:center;padding:6px 14px;background:var(--s0); }
+.compose-meta { font-size:.38rem;letter-spacing:.1em;color:var(--txt-dim);text-transform:uppercase; }
+.send-btn { background:var(--acc-d);border:1px solid var(--acc);color:var(--acc);font-family:var(--fn-mono);font-size:.44rem;letter-spacing:.12em;padding:6px 12px;cursor:pointer;text-transform:uppercase;transition:all .15s; }
+.send-btn:active { background:var(--acc);color:#000; }
+
+/* ── [bhai] ── */
+.bhai { color:#ff7f00 !important;font-weight:700 !important;animation:blinkSlow 2s infinite !important; }
+@keyframes blinkSlow { 0%,49%{opacity:1} 50%,100%{opacity:0.2} }
+
+/* ── DIRECTORY ── */
+.dir-grid { display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px; }
+.dir-card { border:1px solid var(--b1);background:var(--s1);padding:10px 9px;display:flex;flex-direction:column;gap:3px; }
+.dir-card.you { border-color:rgba(26,111,255,.4); }
+.dir-un { font-size:.58rem;font-weight:700;letter-spacing:.04em;color:#fff;word-break:break-all; }
+.dir-mod { font-size:.42rem;letter-spacing:.08em;color:var(--acc);text-transform:uppercase; }
+.dir-stat { display:flex;align-items:center;gap:4px;margin-top:3px; }
+.dstat-dot { width:4px;height:4px;border-radius:50%;background:var(--ok);box-shadow:0 0 4px var(--ok); }
+.dstat-dot.off { background:var(--txt-dim);box-shadow:none; }
+.dstat-txt { font-size:.42rem;letter-spacing:.07em;color:var(--txt-dim);text-transform:uppercase; }
+
+/* ── BB KEYBOARD ── */
+.kb-toggle-bar { display:flex;align-items:center;justify-content:center;padding:4px 0;border-top:1px solid var(--b1);background:var(--s0);cursor:pointer;transition:background .2s; }
+.kb-toggle-bar:active { background:var(--b1); }
+.kb-toggle-txt { font-size:.38rem;letter-spacing:.16em;color:var(--txt-dim);text-transform:uppercase;font-family:var(--fn-mono); }
+.kb-toggle-icon { font-size:.7rem;color:var(--txt-dim);margin-right:5px; }
+
+.bb-kb { flex-shrink:0;background:#040404;border-top:1px solid #111;padding:6px 5px 8px;display:none; }
+.bb-kb.expanded { display:block; }
+.kb-row { display:flex;justify-content:center;gap:3px;margin-bottom:3px; }
+.kb-row:last-child { margin-bottom:0; }
+.key { height:46px;flex:1;max-width:42px;background:linear-gradient(to bottom,#1a1a1a,#0e0e0e);border:1px solid #1e1e1e;border-bottom:2.5px solid #000;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative;overflow:hidden;transition:transform .07s,background .07s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation; }
+.key:active,.key.tapped { transform:scale(0.91) translateY(1.5px);background:#0a0a0a;border-bottom-width:1px; }
+.k-letter { font-family:var(--fn-mono);font-size:.7rem;font-weight:700;color:#999;line-height:1;text-transform:uppercase;position:relative;z-index:1;transition:color .2s,text-shadow .2s; }
+.k-sub { font-size:.3rem;color:var(--txt-dim);line-height:1;position:relative;z-index:1; }
+.k-glow { position:absolute;inset:0;opacity:0;transition:opacity .32s ease-out;border-radius:2px; }
+.key.glowing .k-glow { opacity:1;transition:opacity 0s; }
+.key.glowing .k-letter { color:#fff; }
+.key.wide  { max-width:58px;flex:1.5; }
+.key.xwide { max-width:none;flex:4.5; }
+.key.fn    { background:linear-gradient(to bottom,#131313,#0a0a0a); }
+.key.fn .k-letter { font-size:.52rem;color:var(--txt-dim);text-transform:uppercase;font-weight:500; }
+.key.fn.enter .k-letter { color:rgba(26,111,255,.75);font-size:.8rem; }
+.key.fn.bs .k-letter { font-size:.88rem;color:var(--txt-mid); }
+
+/* ── FOOTER (CIN) ── */
+.cin-ft { flex-shrink:0;padding:5px 14px;text-align:center;font-size:.36rem;letter-spacing:.1em;color:#333;border-top:1px solid var(--b1);text-transform:uppercase;line-height:1.7; }
+.ipnotec-brand { color:#FF7F00 !important;text-shadow:0 0 8px rgba(255,127,0,0.5);font-weight:700;letter-spacing:.14em; }
+
+/* ── STATS RIBBON — footer of hub ── */
+.stats-ribbon {
+  flex-shrink:0;background:var(--s0);border-top:1px solid var(--b1);
+  display:flex;align-items:stretch;height:36px;overflow:hidden;
+}
+.stat-cell { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--b1);padding:0 4px; }
+.stat-cell:last-child { border-right:none; }
+.stat-val { font-family:var(--fn-disp);font-size:.82rem;font-weight:700;color:var(--txt);line-height:1; }
+.stat-key { font-size:.32rem;letter-spacing:.12em;color:var(--txt-dim);text-transform:uppercase;margin-top:1px; }
+
+/* ── UTILS ── */
+.err-msg { font-size:.56rem;letter-spacing:.05em;color:var(--danger);margin-top:4px;display:none; }
+.err-msg.vis { display:block; }
+@keyframes shake { 0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)} }
+.shake { animation:shake .32s ease; }
+.gap-s { height:8px; }
+.gap-m { height:16px; }
+
+/* ── ONLINE TAG PULSE ── */
+@keyframes pulse-online { 0%,100%{opacity:1} 50%{opacity:0.6} }
+.sb-tag.online { animation:pulse-online 2s infinite; }
+
+/* ── RESPONSIVE: phone-screen focused ── */
+@media (max-height: 700px) {
+  .sc-title { font-size:1.35rem; }
+  .apad { padding:16px 18px 24px; }
+  .key { height:40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- FRAME GLOW — auto-activates post-OTP, no button -->
+<div class="frame-wrap" id="frame-wrap"></div>
+
+<div class="shell">
+
+  <!-- STATUS BAR -->
+  <div class="sbar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="sb-back" id="sb-back" onclick="goBack()">← BACK</button>
+      <div class="sb-brand">BLACKBERRY.BHA<span class="bhai" style="animation:blinkSlow 2s infinite !important;color:#ff7f00 !important;">I</span></div>
+    </div>
+    <div class="sb-r">
+      <div class="sb-tag online" id="sb-tag"></div>
+      <!-- MODE PILL — minimal, inline, non-obtrusive -->
+      <div class="mode-pill" id="mode-pill">
+        <div class="mpill-opt on" id="mpill-bb" onclick="setMode('bb')">BB</div>
+        <div class="mpill-opt" id="mpill-mono" onclick="setMode('mono')">MONO</div>
+      </div>
+      <div class="sb-signal"><span></span><span></span><span></span><span></span></div>
+      <div class="sb-clock" id="sb-clk">--:--</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS DOTS -->
+  <div class="prog-row" id="prog-row">
+    <div class="pdot" id="pd0"></div>
+    <div class="pdot" id="pd1"></div>
+    <div class="pdot" id="pd2"></div>
+    <div class="pdot" id="pd3"></div>
+    <div class="pdot" id="pd4"></div>
+  </div>
+
+  <div class="main">
+
+    <!-- ══ BOOT ══ -->
+    <div class="screen active" id="s-boot">
+      <div class="boot-inner">
+        <div class="boot-logo">BLACK<em>BERRY</em></div>
+        <div class="boot-sub">BHAI SECURE NETWORK · QNX GRADE</div>
+        <div class="boot-track"><div class="boot-bar" id="boot-bar"></div></div>
+        <div class="boot-ver">v4.0 · IPNOTEC CORP · BENGALURU</div>
+      </div>
+    </div>
+
+    <!-- ══ S1: PHONE (Global) ══ -->
+    <div class="screen" id="s-phone">
+      <div class="apad">
+        <div class="step-lbl"><div class="step-dot"></div>STEP 01 · CARRIER HANDSHAKE</div>
+        <div class="sc-title">BlackBerry<br>Phone Number</div>
+        <div class="bb-phone-label">
+          <span class="ph-icon">📲</span>
+          BLACKBERRY DEVICE NUMBER
+          <span class="ph-badge">GLOBAL · MANDATORY</span>
+        </div>
+        <div class="sc-sub">Enter the mobile number active on your BlackBerry device. Global numbers supported. OTP dispatched via carrier.</div>
+        <div class="bb-field">
+          <div class="f-lbl">BlackBerry Phone Number</div>
+          <div class="f-row" id="ph-row">
+            <select class="dial-sel" id="dial-sel">
+              <option value="+91">🇮🇳 +91</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+61">🇦🇺 +61</option>
+              <option value="+65">🇸🇬 +65</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+60">🇲🇾 +60</option>
+              <option value="+49">🇩🇪 +49</option>
+              <option value="+33">🇫🇷 +33</option>
+              <option value="+81">🇯🇵 +81</option>
+              <option value="+86">🇨🇳 +86</option>
+              <option value="+55">🇧🇷 +55</option>
+              <option value="+27">🇿🇦 +27</option>
+              <option value="+234">🇳🇬 +234</option>
+              <option value="+254">🇰🇪 +254</option>
+            </select>
+            <input class="f-inp" id="ph-inp" type="tel" maxlength="15" placeholder="9876543210" inputmode="numeric" autocomplete="tel">
+          </div>
+        </div>
+        <div class="chk" id="ph-chk">
+          <div class="ci" id="pc0"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">Detecting global carrier node</div><div class="ci-ok">✓</div></div>
+          <div class="ci" id="pc1"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">Number validation · MSISDN lookup</div><div class="ci-ok">✓</div></div>
+          <div class="ci" id="pc2"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">OTP packet dispatched via carrier</div><div class="ci-ok">✓</div></div>
+        </div>
+        <div class="err-msg" id="ph-err">Enter a valid phone number for your region</div>
+        <div class="gap-m"></div>
+        <button class="bb-btn" id="ph-btn" onclick="doPhone()">INITIATE CARRIER HANDSHAKE</button>
+      </div>
+    </div>
+
+    <!-- ══ S2: OTP — AUTO FILL EMULATION ══ -->
+    <div class="screen" id="s-otp">
+      <div class="sms-notif" id="sms-notif">
+        <div class="sms-n-head">📱 BHAI-SECURE · CARRIER MESSAGE</div>
+        <div class="sms-n-body" id="sms-body">OTP: ——————</div>
+        <div class="sms-n-sub">Valid for 60 seconds. Never share this code.</div>
+      </div>
+      <div class="apad" style="padding-top:72px;">
+        <div class="step-lbl"><div class="step-dot"></div>STEP 02 · OTP VERIFICATION</div>
+        <div class="sc-title">Carrier OTP</div>
+        <div class="sc-sub">6-digit code sent to <span id="otp-ph">XXXXXXXXXX</span></div>
+        <div class="otp-grid" id="otp-grid">
+          <div class="otp-b" id="ob0">—</div><div class="otp-b" id="ob1">—</div>
+          <div class="otp-b" id="ob2">—</div><div class="otp-b" id="ob3">—</div>
+          <div class="otp-b" id="ob4">—</div><div class="otp-b" id="ob5">—</div>
+        </div>
+        <!-- Hidden input for manual fallback -->
+        <input type="tel" id="otp-inp" inputmode="numeric" maxlength="6"
+          style="position:absolute;opacity:0;top:-200px;left:0;width:1px;height:1px;"
+          oninput="handleOTP(this.value)">
+        <div class="otp-auto-txt" id="otp-auto-txt" style="display:none;">AUTO READING FROM DEVICE…</div>
+        <div class="otp-auto-bar" id="otp-auto-bar" style="display:none;"><div class="otp-auto-fill" id="otp-auto-fill"></div></div>
+        <div class="otp-timer" id="otp-tmr">EXPIRES IN 60s</div>
+        <div class="err-msg" id="otp-err">Incorrect code. Check and retry.</div>
+        <div class="gap-m"></div>
+        <button class="bb-btn bb-btn-dim" style="margin-top:4px;" onclick="resendOTP()">RESEND OTP</button>
+      </div>
+    </div>
+
+    <!-- ══ S3: FETCH DEVICE DETAILS (Post-OTP) ══ -->
+    <div class="screen" id="s-device">
+      <div class="apad">
+        <div class="step-lbl"><div class="step-dot"></div>STEP 03 · DEVICE AUTHENTICATION</div>
+        <div class="sc-title">Fetch Device<br>Details</div>
+        <div class="sc-sub">Scanning your BlackBerry for IMEI, model signature, and assigning your unique network color code.</div>
+        <button class="bb-btn" id="fetch-btn" onclick="doFetchDevice()">⬡ FETCH DEVICE DETAILS</button>
+        <div class="chk" id="dev-chk">
+          <div class="ci" id="dc0"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">Reading IMEI from device</div><div class="ci-ok">✓</div></div>
+          <div class="ci" id="dc1"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">BlackBerry model signature lookup</div><div class="ci-ok">✓</div></div>
+          <div class="ci" id="dc2"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">QNX kernel signature detected</div><div class="ci-ok">✓</div></div>
+          <div class="ci" id="dc3"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">Assigning model color code</div><div class="ci-ok">✓</div></div>
+        </div>
+        <div class="dev-fetch-card" id="dev-fetch-card" style="display:none;">
+          <div class="dev-fetch-row">
+            <div class="dfr-label">Phone</div>
+            <div class="dfr-val" id="dfr-phone">—</div>
+          </div>
+          <div class="dev-fetch-row">
+            <div class="dfr-label">IMEI</div>
+            <div class="dfr-val" id="dfr-imei">—</div>
+          </div>
+          <div class="dev-fetch-row">
+            <div class="dfr-label">Model</div>
+            <div class="dfr-val colored" id="dfr-model">—</div>
+          </div>
+          <div class="dev-fetch-row">
+            <div class="dfr-label">Color Code</div>
+            <div class="dfr-val" id="dfr-color">—</div>
+          </div>
+          <div class="dev-fetch-row">
+            <div class="dfr-label">Network</div>
+            <div class="dfr-val" style="color:var(--ok);">BHAI-SECURE ✓</div>
+          </div>
+        </div>
+        <div class="gap-m"></div>
+        <button class="bb-btn" id="dev-proceed-btn" style="display:none;" onclick="showScreen('s-pan')">PROCEED TO IDENTITY →</button>
+      </div>
+    </div>
+
+    <!-- ══ S4: PAN / GSTN ══ -->
+    <div class="screen" id="s-pan">
+      <div class="apad">
+        <div class="step-lbl"><div class="step-dot"></div>STEP 04 · TRUST IDENTITY</div>
+        <div class="sc-title">Verified<br>Identity</div>
+        <div class="sc-sub">Only verified persons &amp; businesses. Your identity is end-to-end encrypted and never stored in plain text.</div>
+        <div class="tog-row">
+          <div class="tog-opt on" id="tog-pan" onclick="setIDType('pan')">PAN</div>
+          <div class="tog-opt" id="tog-gst" onclick="setIDType('gst')">GSTIN</div>
+        </div>
+        <div class="bb-field">
+          <div class="f-lbl" id="id-lbl">PAN Number</div>
+          <div class="f-row" id="id-row">
+            <div class="f-pre" id="id-pre">PAN</div>
+            <input class="f-inp" id="id-inp" type="text" maxlength="15" placeholder="ABCDE1234F" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase()">
+          </div>
+        </div>
+        <div class="chk" id="pan-chk">
+          <div class="ci" id="panc0"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">Format pattern validation</div><div class="ci-ok">✓</div></div>
+          <div class="ci" id="panc1"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">Cross-reference database lookup</div><div class="ci-ok">✓</div></div>
+          <div class="ci" id="panc2"><div class="ci-box"><div class="ci-spin"></div>✓</div><div class="ci-txt">Trust level VERIFIED · assigned</div><div class="ci-ok">✓</div></div>
+        </div>
+        <div class="err-msg" id="pan-err">Invalid format. Check and retry.</div>
+        <div class="gap-m"></div>
+        <button class="bb-btn" onclick="doPAN()">VERIFY TRUST IDENTITY</button>
+      </div>
+    </div>
+
+    <!-- ══ S5: HANDLE ══ -->
+    <div class="screen" id="s-handle">
+      <div class="apad">
+        <div class="step-lbl"><div class="step-dot"></div>STEP 05 · IDENTITY MINTING</div>
+        <div class="sc-title">Choose Your<br>Handle</div>
+        <div class="sc-sub">Your permanent Bhai ID. 2–8 letters only. Cannot be changed. Choose carefully.</div>
+        <div class="bb-field">
+          <div class="f-lbl">Your Handle</div>
+          <div class="f-row">
+            <div class="f-pre">@</div>
+            <input class="f-inp" id="hndl-inp" type="text" maxlength="8" placeholder="PRIYA" autocapitalize="characters" autocomplete="off" oninput="updateHPreview()" style="text-transform:uppercase;">
+          </div>
+        </div>
+        <div class="hp-box">
+          <div class="hp-label">YOUR MINTED BHAI ID WILL BE</div>
+          <div class="hp-name" id="hp-name">
+            <span class="hp-h" id="hp-h">????</span>_<span class="hp-m" id="hp-m">????</span>_<span class="hp-c" id="hp-c">???</span>
+          </div>
+        </div>
+        <div class="err-msg" id="hndl-err">Handle must be 2–8 letters (A–Z only)</div>
+        <div class="gap-m"></div>
+        <button class="bb-btn" onclick="doHandle()">MINT MY IDENTITY</button>
+      </div>
+    </div>
+
+    <!-- ══ S6: SUBSCRIPTION ══ -->
+    <div class="screen" id="s-sub">
+      <div class="apad">
+        <div class="step-lbl"><div class="step-dot"></div>STEP 06 · SECURE MEMBERSHIP</div>
+        <div class="sc-title">Bhai<br>Network Access</div>
+        <div class="sub-card">
+          <div class="sub-label">MONTHLY SUBSCRIPTION</div>
+          <div class="sub-price"><span>₹</span>808</div>
+          <div class="sub-period">PER MONTH · AUTO-RENEW</div>
+          <div class="sub-features">
+            <div class="sub-feat">Full Bhai Network access · all cities</div>
+            <div class="sub-feat">QNX-grade E2E encrypted messaging</div>
+            <div class="sub-feat">Verified BlackBerry member directory</div>
+            <div class="sub-feat">Priority P2P deal flow</div>
+            <div class="sub-feat">Model color-coded identity on network</div>
+          </div>
+        </div>
+        <div class="sub-secure-note">SECURED BY IPNOTEC CORP · CIN U63122KA2026OPC214615<br>Your membership is bound to your BlackBerry device IMEI</div>
+        <div class="gap-m"></div>
+        <button class="bb-btn" onclick="doSubscribe()">ACTIVATE ₹808/MO MEMBERSHIP →</button>
+        <div class="gap-s"></div>
+      </div>
+    </div>
+
+    <!-- ══ S7: REVEAL ══ -->
+    <div class="screen" id="s-reveal">
+      <div class="apad" style="justify-content:center;align-items:center;text-align:center;min-height:100%;">
+        <div class="step-lbl" style="justify-content:center;"><div class="step-dot"></div>IDENTITY MINTED · BHAI-SECURE</div>
+        <div class="rev-card">
+          <div class="rev-lbl">YOUR BLACKBERRY.BHAI ID</div>
+          <div class="rev-un" id="rev-un"></div>
+        </div>
+        <div class="rev-badges">
+          <div class="badge on">✓ CARRIER VERIFIED</div>
+          <div class="badge on">✓ BB DEVICE</div>
+          <div class="badge on">✓ IDENTITY TRUSTED</div>
+          <div class="badge on" id="rb-city">✓ ???</div>
+        </div>
+        <div class="gap-m"></div>
+        <button class="bb-btn" id="enter-btn" style="display:none;" onclick="goHub()">ENTER BHAI NETWORK →</button>
+      </div>
+    </div>
+
+    <!-- ══ S8: HUB ══ -->
+    <div class="screen" id="s-hub">
+
+      <div class="bb-disp">
+        <!-- Tabs -->
+        <div class="disp-tabs">
+          <div class="dtab on" id="dtab-chat" onclick="switchTab('chat')">BHAI NETWORK</div>
+          <div class="dtab" id="dtab-dir"  onclick="switchTab('dir')">DIRECTORY</div>
+        </div>
+
+        <!-- CHAT TAB -->
+        <div class="tab-c on" id="tc-chat">
+          <div class="chat-history" id="chat-history">
+            <div class="chat-msg in">
+              <div class="chat-who">RAJ_KEY2_MUM · 14:22</div>
+              <div class="chat-bbl" style="color:#00FFD5;" data-model-color="#00FFD5">Bhai, any new logistics tenders in the south?</div>
+            </div>
+            <div class="chat-msg in">
+              <div class="chat-who">ANAND_PASS_DEL · 14:23</div>
+              <div class="chat-bbl" style="color:#4D94FF;" data-model-color="#4D94FF">Tender live. Check the directory listing bhai.</div>
+            </div>
+            <div class="chat-msg out">
+              <div class="chat-who" id="self-meta">YOU · 14:24</div>
+              <div class="chat-bbl" id="seed-out" style="color:#808080;" data-model-color="#808080">Check directory. ANAND_PASS_DEL has one open.</div>
+            </div>
+            <div class="chat-msg in">
+              <div class="chat-who">MEERA_DT60_BLR · 14:25</div>
+              <div class="chat-bbl" style="color:#FF3131;" data-model-color="#FF3131">P2P handshake confirmed. Ready to transact.</div>
+            </div>
+            <div class="chat-msg in">
+              <div class="chat-who">SURESH_BOLD_CHN · 14:27</div>
+              <div class="chat-bbl others-bbl">Old school network, still secured. [bhai]</div>
+            </div>
+            <div class="chat-msg in">
+              <div class="chat-who">PRIYA_PRIV_HYD · 14:29</div>
+              <div class="chat-bbl" style="color:#00E5FF;" data-model-color="#00E5FF">Encrypted channel active. QNX grade confirmed.</div>
+            </div>
+          </div>
+
+          <!-- Typing preview -->
+          <div class="typing-preview">
+            <div class="tp-who" id="tp-who">YOU · —</div>
+            <div class="compose-txt" id="compose-txt"><span class="caret"></span></div>
+          </div>
+
+          <!-- Compose footer -->
+          <div class="compose-footer">
+            <div class="member-sel-row">
+              <span class="member-sel-lbl">AS:</span>
+              <button class="mem-btn active" data-member="YOU">YOU</button>
+              <button class="mem-btn" data-member="BHAI1">BHAI1·PASS</button>
+              <button class="mem-btn" data-member="BHAI2">BHAI2·DT60</button>
+            </div>
+            <div class="compose-bar">
+              <span class="compose-meta" id="compose-meta">P2P · QNX-GRADE · E2E</span>
+              <button class="send-btn" onclick="sendMsg()">SEND ↵</button>
+            </div>
+          </div>
+        </div><!-- /tc-chat -->
+
+        <!-- DIRECTORY TAB -->
+        <div class="tab-c" id="tc-dir">
+          <div class="dir-grid">
+            <div class="dir-card"><div class="dir-un">RAJ_KEY2_MUM</div><div class="dir-mod" style="color:#00FFD5;">BlackBerry KEY2</div><div class="dir-stat"><div class="dstat-dot"></div><div class="dstat-txt">ONLINE</div></div></div>
+            <div class="dir-card"><div class="dir-un">ANAND_PASS_DEL</div><div class="dir-mod" style="color:#4D94FF;">BlackBerry Passport</div><div class="dir-stat"><div class="dstat-dot"></div><div class="dstat-txt">ONLINE</div></div></div>
+            <div class="dir-card"><div class="dir-un">MEERA_DT60_BLR</div><div class="dir-mod" style="color:#FF3131;">BlackBerry DTEK60</div><div class="dir-stat"><div class="dstat-dot"></div><div class="dstat-txt">ONLINE</div></div></div>
+            <div class="dir-card"><div class="dir-un">PRIYA_PRIV_HYD</div><div class="dir-mod" style="color:#00E5FF;">BlackBerry Priv</div><div class="dir-stat"><div class="dstat-dot off"></div><div class="dstat-txt">OFFLINE</div></div></div>
+            <div class="dir-card"><div class="dir-un">SURESH_BOLD_CHN</div><div class="dir-mod" style="color:#E0E0E0;">BlackBerry Bold 9900</div><div class="dir-stat"><div class="dstat-dot"></div><div class="dstat-txt">ONLINE</div></div></div>
+            <div class="dir-card you" id="dir-me"><div class="dir-un" id="dir-me-un">—</div><div class="dir-mod" id="dir-me-mod">—</div><div class="dir-stat"><div class="dstat-dot"></div><div class="dstat-txt">YOU · ONLINE</div></div></div>
+          </div>
+        </div><!-- /tc-dir -->
+
+      </div><!-- /bb-disp -->
+
+      <!-- KEYBOARD TOGGLE — boxed, collapsed by default for physical KB users -->
+      <div class="kb-toggle-bar" id="kb-toggle" onclick="toggleKB()">
+        <span class="kb-toggle-icon">⌨</span>
+        <span class="kb-toggle-txt" id="kb-toggle-txt">SHOW ON-SCREEN KEYBOARD</span>
+      </div>
+
+      <!-- BB KEYBOARD — hidden by default -->
+      <div class="bb-kb" id="bb-kb">
+        <div class="kb-row">
+          <div class="key" data-k="q"><div class="k-glow"></div><div class="k-letter">Q</div><div class="k-sub">!</div></div>
+          <div class="key" data-k="w"><div class="k-glow"></div><div class="k-letter">W</div><div class="k-sub">@</div></div>
+          <div class="key" data-k="e"><div class="k-glow"></div><div class="k-letter">E</div><div class="k-sub">3</div></div>
+          <div class="key" data-k="r"><div class="k-glow"></div><div class="k-letter">R</div><div class="k-sub">4</div></div>
+          <div class="key" data-k="t"><div class="k-glow"></div><div class="k-letter">T</div><div class="k-sub">5</div></div>
+          <div class="key" data-k="y"><div class="k-glow"></div><div class="k-letter">Y</div><div class="k-sub">6</div></div>
+          <div class="key" data-k="u"><div class="k-glow"></div><div class="k-letter">U</div><div class="k-sub">7</div></div>
+          <div class="key" data-k="i"><div class="k-glow"></div><div class="k-letter">I</div><div class="k-sub">8</div></div>
+          <div class="key" data-k="o"><div class="k-glow"></div><div class="k-letter">O</div><div class="k-sub">9</div></div>
+          <div class="key" data-k="p"><div class="k-glow"></div><div class="k-letter">P</div><div class="k-sub">0</div></div>
+          <div class="key fn bs wide" data-k="backspace"><div class="k-letter">⌫</div></div>
+        </div>
+        <div class="kb-row">
+          <div class="key" data-k="a"><div class="k-glow"></div><div class="k-letter">A</div></div>
+          <div class="key" data-k="s"><div class="k-glow"></div><div class="k-letter">S</div></div>
+          <div class="key" data-k="d"><div class="k-glow"></div><div class="k-letter">D</div></div>
+          <div class="key" data-k="f"><div class="k-glow"></div><div class="k-letter">F</div></div>
+          <div class="key" data-k="g"><div class="k-glow"></div><div class="k-letter">G</div></div>
+          <div class="key" data-k="h"><div class="k-glow"></div><div class="k-letter">H</div></div>
+          <div class="key" data-k="j"><div class="k-glow"></div><div class="k-letter">J</div></div>
+          <div class="key" data-k="k"><div class="k-glow"></div><div class="k-letter">K</div></div>
+          <div class="key" data-k="l"><div class="k-glow"></div><div class="k-letter">L</div></div>
+          <div class="key fn enter wide" data-k="enter"><div class="k-letter">↵</div></div>
+        </div>
+        <div class="kb-row">
+          <div class="key fn" data-k="emoji" style="max-width:36px;flex:.9;"><div class="k-letter" style="font-size:.9rem;">☺</div></div>
+          <div class="key" data-k="z"><div class="k-glow"></div><div class="k-letter">Z</div></div>
+          <div class="key" data-k="x"><div class="k-glow"></div><div class="k-letter">X</div></div>
+          <div class="key" data-k="c"><div class="k-glow"></div><div class="k-letter">C</div></div>
+          <div class="key" data-k="v"><div class="k-glow"></div><div class="k-letter">V</div></div>
+          <div class="key" data-k="b"><div class="k-glow"></div><div class="k-letter">B</div></div>
+          <div class="key" data-k="n"><div class="k-glow"></div><div class="k-letter">N</div></div>
+          <div class="key" data-k="m"><div class="k-glow"></div><div class="k-letter">M</div></div>
+          <div class="key" data-k="."><div class="k-letter" style="font-size:1rem;color:#555;">·</div></div>
+        </div>
+        <div class="kb-row">
+          <div class="key fn wide" data-k="alt"><div class="k-letter">ALT</div></div>
+          <div class="key fn xwide" data-k=" "><div class="k-letter" style="font-size:.38rem;color:#333;letter-spacing:.1em;">SPACE</div></div>
+          <div class="key fn wide" data-k="sym"><div class="k-letter">SYM</div></div>
+          <div class="key fn" data-k="shift" style="max-width:44px;flex:1.1;"><div class="k-letter" style="font-size:.88rem;">⇧</div></div>
+        </div>
+      </div><!-- /bb-kb -->
+
+      <!-- STATS RIBBON — footer dashboard -->
+      <div class="stats-ribbon">
+        <div class="stat-cell">
+          <div class="stat-val" id="stat-members">2,847</div>
+          <div class="stat-key">MEMBERS</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val" id="stat-models">13</div>
+          <div class="stat-key">BB MODELS</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val" id="stat-cities">47</div>
+          <div class="stat-key">CITIES</div>
+        </div>
+      </div>
+
+    </div><!-- /s-hub -->
+
+  </div><!-- /main -->
+
+  <!-- FOOTER — auth screens only -->
+  <div class="cin-ft" id="cin-ft">
+    <span class="ipnotec-brand">POWERED BY IPNOTEC CORP</span> · CIN: U63122KA2026OPC214615 · BENGALURU
+  </div>
+
+</div><!-- /shell -->
+
+<script>
+/* ════════════════════════════════════════════════════
+   BLACKBERRY.BHAI · APP ENGINE v4.0
+   BB MODE (black + exact spec neon) | MONOCHROME (grey)
+   Global Phone · Auto OTP · Fetch Device · ₹808/mo sub
+   Physical KB default · On-screen collapsible
+   Glow auto-on post-OTP · Mode pill minimal in sbar
+   IPNOTEC CORP · 2026
+════════════════════════════════════════════════════ */
+
+const $ = id => document.getElementById(id);
+
+/* ── APP STATE ── */
+const ST = {
+  phone:'', dialCode:'+91', otp:'', otpCode:'', otpTmr:null, otpSec:60,
+  imei:'', model:'', modelName:'', modelColor:'',
+  idType:'pan', identity:'',
+  handle:'', username:'',
+  city:'Bengaluru', cityCode:'BLR',
+  screen:'s-boot', history:[]
+};
+
+/* ── MODEL NAMES ── */
+const MODEL_NAMES = {
+  KEY2L:'BlackBerry KEY2 LE', KEY2:'BlackBerry KEY2',
+  KEY1:'BlackBerry KEYone',   PASS:'BlackBerry Passport',
+  PRIV:'BlackBerry Priv',     CLAS:'BlackBerry Classic',
+  EVOLX:'BlackBerry Evolve X',EVOL:'BlackBerry Evolve',
+  MOT:'BlackBerry Motion',    AUR:'BlackBerry Aurora',
+  DT60:'BlackBerry DTEK60',   DT50:'BlackBerry DTEK50',
+  BOLD:'BlackBerry Bold 9900'
+};
+
+/* ── EXACT SPEC COLOR MAP ── */
+const COLOR_MAP = {
+  KEY2L: '#BC13FE',   /* Purple/Magenta */
+  KEY2:  '#00FFD5',   /* Turquoise/Aqua */
+  KEY1:  '#39FF14',   /* Neon Green */
+  PASS:  '#4D94FF',   /* Sky Blue */
+  PRIV:  '#00E5FF',   /* Cyan */
+  CLAS:  '#CCFF00',   /* Lime */
+  EVOLX: '#FFFF00',   /* Yellow */
+  EVOL:  '#FFFF00',   /* Yellow */
+  MOT:   '#FFAC33',   /* Orange/Gold */
+  AUR:   '#FF3131',   /* Bright Red */
+  DT60:  '#FF3131',   /* Bright Red */
+  DT50:  '#FF3131',   /* Bright Red */
+  BOLD:  '#E0E0E0'    /* Silver/Light Grey */
+};
+
+/* Demo model pool for random fetch assignment */
+const MODEL_POOL = ['KEY2L','KEY2','KEY1','PASS','PRIV','CLAS','EVOLX','MOT','DT60','BOLD'];
+
+/* ── MEMBER → MODEL (demo) ── */
+const MEMBER_MODEL = {
+  'YOU'   : () => ST.model,
+  'BHAI1' : () => 'PASS',
+  'BHAI2' : () => 'DT60'
+};
+
+/* ── CITY MAP ── */
+const CITY_MAP = {
+  'Bengaluru':'BLR','Bangalore':'BLR','Mumbai':'MUM','Bombay':'MUM',
+  'New Delhi':'DEL','Delhi':'DEL','Chennai':'CHN','Madras':'CHN',
+  'Hyderabad':'HYD','Kolkata':'KOL','Calcutta':'KOL','Pune':'PUN',
+  'Ahmedabad':'AMD','Jaipur':'JAI','Surat':'SRT','Lucknow':'LKW',
+  'Chandigarh':'CHD','Kochi':'COK','Bhopal':'BPL','Indore':'IDR',
+  'London':'LON','Singapore':'SIN','Dubai':'DXB','Kuala Lumpur':'KUL',
+  'New York':'NYC','Sydney':'SYD','Tokyo':'TYO','Berlin':'BER'
+};
+
+/* ── PER-KEY GLOW COLORS ── */
+const KC = {
+  a:'#FF8C00',b:'#1a6fff',c:'#00CFCF',d:'#FF4136',
+  e:'#00C851',f:'#FF6200',g:'#FFD700',h:'#FF69B4',
+  i:'#7B2FBE',j:'#3CB371',k:'#C8A850',l:'#AAEE44',
+  m:'#CC00CC',n:'#3a5cff',o:'#FF9500',p:'#9B59B6',
+  q:'#A8C4E8',r:'#FF2244',s:'#64B5F6',t:'#00BCD4',
+  u:'#4444FF',v:'#7B00D4',w:'#E0E0E0',x:'#7A9E7E',
+  y:'#FFE600',z:'#0047AB'
+};
+
+/* ── MODE STATE ── */
+let appMode = 'bb'; /* starts in BB mode post-hub */
+
+function setMode(mode) {
+  appMode = mode;
+  const html = document.documentElement;
+  html.classList.remove('bb-mode','mono-mode');
+  $('mpill-bb').classList.remove('on');
+  $('mpill-mono').classList.remove('on');
+  if (mode === 'bb') {
+    html.classList.add('bb-mode');
+    $('mpill-bb').classList.add('on');
+  }
+  if (mode === 'mono') {
+    html.classList.add('mono-mode');
+    $('mpill-mono').classList.add('on');
+  }
+  restoreChatColors();
+  updateCurrentColor();
+}
+
+function applyModelColor(col) {
+  document.documentElement.style.setProperty('--model-col', col || '#1a6fff');
+}
+
+function restoreChatColors() {
+  document.querySelectorAll('.chat-bbl[data-model-color]').forEach(bbl => {
+    if (appMode === 'bb') {
+      bbl.style.color = bbl.dataset.modelColor;
+    }
+  });
+}
+
+/* ── COMPOSE STATE ── */
+let compTxt = '', shiftOn = false;
+let currentMember = 'YOU';
+let currentColor = '#808080';
+
+function getCurrentModel() {
+  const fn = MEMBER_MODEL[currentMember];
+  return fn ? fn() : ST.model;
+}
+
+function updateCurrentColor() {
+  const model  = getCurrentModel();
+  const mapped = COLOR_MAP[model];
+  if (appMode === 'mono') {
+    currentColor = '#b0b0b0';
+  } else if (appMode === 'bb') {
+    currentColor = mapped || '#ffffff';
+  } else {
+    currentColor = mapped || '#dedede';
+  }
+  renderCompose();
+}
+
+/* ── AUDIO ── */
+let actx;
+function getCtx() {
+  if (!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+  if (actx.state==='suspended') actx.resume();
+  return actx;
+}
+function playClick(freq=180,dur=0.08,vol=0.12) {
+  try {
+    const ctx=getCtx(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.setValueAtTime(freq,ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(freq*0.7,ctx.currentTime+dur);
+    g.gain.setValueAtTime(vol,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur+0.02);
+  } catch(e){}
+}
+function playDeep() {
+  try {
+    const ctx=getCtx(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.setValueAtTime(220,ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(100,ctx.currentTime+0.12);
+    g.gain.setValueAtTime(0.15,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.12);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.15);
+  } catch(e){}
+}
+function playTick()    { playClick(380,0.04,0.08); }
+function playSuccess() {
+  try {
+    const ctx=getCtx();
+    [523,659,784].forEach((f,i)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.1,ctx.currentTime+i*0.08);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.08+0.25);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(ctx.currentTime+i*0.08);o.stop(ctx.currentTime+i*0.08+0.28);
+    });
+  } catch(e){}
+}
+
+/* ── CLOCK ── */
+function updateClock() {
+  const n=new Date();
+  $('sb-clk').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+}
+updateClock(); setInterval(updateClock,15000);
+
+/* ── CITY DETECT ── */
+async function detectCity() {
+  try {
+    const r=await fetch('https://ipapi.co/json/');
+    const d=await r.json();
+    ST.city=d.city||'Bengaluru';
+    ST.cityCode=CITY_MAP[ST.city]||ST.city.substring(0,3).toUpperCase();
+  } catch { ST.city='Bengaluru';ST.cityCode='BLR'; }
+  updateHPreview();
+}
+
+/* ── SCREEN MANAGER ── */
+/* S3 is now s-device, S4=s-pan, S5=s-handle, S6=s-sub, S7=s-reveal */
+const PROG_MAP={'s-phone':0,'s-otp':1,'s-device':2,'s-pan':3,'s-handle':3,'s-sub':4,'s-reveal':4};
+const AUTH_SCREENS=new Set(['s-phone','s-otp','s-device','s-pan','s-handle','s-sub','s-reveal']);
+const BACKABLE=new Set(['s-otp','s-device','s-pan','s-handle']);
+
+function showScreen(id) {
+  const cur=document.querySelector('.screen.active');
+  if (cur&&cur.id!==id) { ST.history.push(cur.id);cur.classList.remove('active'); }
+  const nxt=$(id);if(nxt) nxt.classList.add('active');
+  ST.screen=id;
+  $('prog-row').classList.toggle('vis',AUTH_SCREENS.has(id));
+  $('sb-back').classList.toggle('vis',BACKABLE.has(id));
+  $('cin-ft').style.display=id==='s-hub'?'none':'';
+  if (id in PROG_MAP) {
+    const step=PROG_MAP[id];
+    document.querySelectorAll('.pdot').forEach((d,i)=>{
+      d.classList.remove('active','done');
+      if(i<step) d.classList.add('done');
+      else if(i===step) d.classList.add('active');
+    });
+  }
+}
+
+function goBack() {
+  if(!ST.history.length) return;
+  playClick();
+  const prev=ST.history.pop();
+  document.querySelector('.screen.active')?.classList.remove('active');
+  $(prev).classList.add('active');
+  ST.screen=prev;
+}
+
+/* ── BOOT ── */
+window.addEventListener('DOMContentLoaded', () => {
+  detectCity();
+  /* Start in BB mode visually */
+  document.documentElement.classList.add('bb-mode');
+  setTimeout(()=>{
+    const bar=$('boot-bar');
+    bar.style.transition='left 2.8s cubic-bezier(0.3,0,0.1,1)';
+    bar.style.left='100%';
+    setTimeout(()=>showScreen('s-phone'),3000);
+  },600);
+});
+
+/* ── CHECKLIST ── */
+function runCL(steps,cb) {
+  function run(i) {
+    if(i>=steps.length){setTimeout(cb,350);return;}
+    const el=$(steps[i].id);el.classList.add('run');
+    playClick(280+i*60,0.04,0.05);
+    setTimeout(()=>{
+      el.classList.remove('run');el.classList.add('done');
+      playClick(700,0.05,0.06);
+      setTimeout(()=>run(i+1),180);
+    },steps[i].ms);
+  }
+  setTimeout(()=>run(0),250);
+}
+
+/* ── S1: PHONE (Global) ── */
+function doPhone() {
+  const v=$('ph-inp').value.replace(/\D/g,'');
+  const dc=$('dial-sel').value;
+  if(v.length<5||v.length>15){
+    $('ph-err').classList.add('vis');
+    $('ph-row').classList.add('shake');
+    setTimeout(()=>$('ph-row').classList.remove('shake'),350);
+    return;
+  }
+  $('ph-err').classList.remove('vis');
+  ST.phone=v; ST.dialCode=dc;
+  $('ph-btn').disabled=true;playDeep();
+  $('ph-chk').classList.add('open');
+  runCL([{id:'pc0',ms:650},{id:'pc1',ms:800},{id:'pc2',ms:750}],()=>{
+    ST.otpCode=String(Math.floor(100000+Math.random()*900000));
+    setTimeout(()=>{
+      showScreen('s-otp');
+      $('otp-ph').textContent=dc+' '+v.slice(0,-5)+'XXXXX';
+      showSMS();
+    },400);
+  });
+}
+$('ph-inp').addEventListener('keydown',e=>{if(e.key==='Enter') doPhone();});
+
+/* ── S2: OTP — AUTO FILL EMULATION ── */
+function showSMS() {
+  $('sms-body').textContent='OTP: '+ST.otpCode+'  — BHAI-SECURE';
+  const n=$('sms-notif');n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),5500);
+  startOTPTimer();
+  /* Trigger auto-fill emulation after 1.8s delay */
+  setTimeout(autoFillOTP, 1800);
+}
+
+function autoFillOTP() {
+  $('otp-auto-txt').style.display='block';
+  $('otp-auto-bar').style.display='block';
+  const fill=$('otp-auto-fill');
+  const code=ST.otpCode;
+  let pct=0;
+  const totalMs=2400;
+  const step=100/(totalMs/50);
+  const prog=setInterval(()=>{
+    pct=Math.min(pct+step,100);
+    fill.style.width=pct+'%';
+    if(pct>=100) clearInterval(prog);
+  },50);
+  /* Fill each digit with staggered delay */
+  [...code].forEach((d,i)=>{
+    setTimeout(()=>{
+      const b=$('ob'+i);
+      b.textContent=d;b.classList.add('done');b.classList.remove('lit');
+      playTick();
+      /* Last digit: verify */
+      if(i===5) {
+        setTimeout(()=>{
+          clearInterval(_otpInterval);playSuccess();
+          document.querySelectorAll('.otp-b').forEach(b=>b.classList.add('ok'));
+          $('otp-auto-txt').textContent='VERIFIED · DEVICE AUTHENTICATED ✓';
+          /* Activate frame glow */
+          activateGlow();
+          setTimeout(()=>showScreen('s-device'),1000);
+        },350);
+      }
+    }, 400 + i*300);
+  });
+}
+
+function focusOTP() { $('otp-inp').focus(); }
+
+let _otpInterval;
+function startOTPTimer() {
+  ST.otpSec=60;clearInterval(_otpInterval);
+  _otpInterval=setInterval(()=>{
+    ST.otpSec--;
+    const el=$('otp-tmr');
+    el.textContent='EXPIRES IN '+ST.otpSec+'s';
+    el.classList.toggle('hot',ST.otpSec<=10);
+    if(ST.otpSec<=0){clearInterval(_otpInterval);el.textContent='EXPIRED · RESEND BELOW';}
+  },1000);
+}
+
+function handleOTP(raw) {
+  const v=raw.replace(/\D/g,'').substring(0,6);
+  $('otp-inp').value=v;$('otp-err').classList.remove('vis');
+  for(let i=0;i<6;i++){
+    const b=$('ob'+i);
+    if(i<v.length){b.textContent=v[i];b.classList.add('done');b.classList.remove('lit');}
+    else if(i===v.length){b.textContent='—';b.classList.add('lit');b.classList.remove('done');}
+    else{b.textContent='—';b.classList.remove('done','lit');}
+  }
+  if(v.length>0) playTick();
+  if(v.length===6){
+    setTimeout(()=>{
+      if(v===ST.otpCode){
+        clearInterval(_otpInterval);playSuccess();
+        document.querySelectorAll('.otp-b').forEach(b=>b.classList.add('ok'));
+        activateGlow();
+        setTimeout(()=>showScreen('s-device'),800);
+      } else {
+        $('otp-err').classList.add('vis');
+        $('otp-grid').classList.add('shake');
+        setTimeout(()=>{
+          $('otp-grid').classList.remove('shake');$('otp-inp').value='';
+          for(let i=0;i<6;i++){const b=$('ob'+i);b.textContent='—';b.classList.remove('done','lit','ok');}
+        },450);
+      }
+    },180);
+  }
+}
+
+function resendOTP() {
+  ST.otpCode=String(Math.floor(100000+Math.random()*900000));
+  $('otp-inp').value='';
+  $('otp-auto-txt').style.display='none';
+  $('otp-auto-bar').style.display='none';
+  $('otp-auto-fill').style.width='0%';
+  for(let i=0;i<6;i++){const b=$('ob'+i);b.textContent='—';b.className='otp-b';}
+  $('otp-err').classList.remove('vis');playDeep();showSMS();
+}
+
+/* ── FRAME GLOW — auto-activates post-OTP ── */
+function activateGlow() {
+  const fw=$('frame-wrap');
+  fw.classList.add('on');
+  /* In BB mode, glow uses model color; update once model is known */
+}
+
+/* ── S3: FETCH DEVICE DETAILS ── */
+function doFetchDevice() {
+  $('fetch-btn').disabled=true;
+  $('dev-chk').classList.add('open');
+  /* Pick random model for emulation */
+  const randomModel = MODEL_POOL[Math.floor(Math.random()*MODEL_POOL.length)];
+  const randomIMEI = '3'+String(Math.floor(Math.random()*1e14)).padStart(14,'0');
+  runCL([{id:'dc0',ms:800},{id:'dc1',ms:900},{id:'dc2',ms:700},{id:'dc3',ms:600}],()=>{
+    ST.model=randomModel;
+    ST.modelName=MODEL_NAMES[randomModel]||randomModel;
+    ST.modelColor=COLOR_MAP[randomModel]||'#ffffff';
+    ST.imei=randomIMEI;
+    /* Apply model color immediately */
+    applyModelColor(ST.modelColor);
+    /* Show fetched details */
+    $('dfr-phone').textContent=ST.dialCode+' '+ST.phone;
+    $('dfr-imei').textContent=ST.imei.substring(0,4)+'·····'+ST.imei.substring(9);
+    $('dfr-model').textContent=ST.modelName;
+    $('dfr-model').style.color=ST.modelColor;
+    $('dfr-color').innerHTML=ST.modelColor+' <span class="dev-color-swatch" style="background:'+ST.modelColor+';color:'+ST.modelColor+';">▐</span>';
+    $('dev-fetch-card').style.display='block';
+    /* Update handle preview model */
+    $('hp-m').textContent=ST.model;
+    $('hp-c').textContent=ST.cityCode;
+    /* Update frame glow and sb top rail to model color */
+    const fw=$('frame-wrap');
+    fw.style.borderColor=ST.modelColor;
+    fw.style.boxShadow='0 0 28px '+ST.modelColor+',inset 0 0 14px '+ST.modelColor+'22';
+    playSuccess();
+    setTimeout(()=>{$('dev-proceed-btn').style.display='flex';},500);
+  });
+}
+
+/* ── S4: PAN / GSTN ── */
+function setIDType(t) {
+  ST.idType=t;
+  $('tog-pan').classList.toggle('on',t==='pan');
+  $('tog-gst').classList.toggle('on',t==='gst');
+  $('id-lbl').textContent=t==='pan'?'PAN Number':'GSTIN Number';
+  $('id-pre').textContent=t==='pan'?'PAN':'GST';
+  $('id-inp').placeholder=t==='pan'?'ABCDE1234F':'27AAAPZ2019H1ZC';
+  $('id-inp').maxLength=t==='pan'?10:15;
+  $('id-inp').value='';playClick();
+}
+
+function doPAN() {
+  const v=$('id-inp').value.toUpperCase().trim();
+  const pan=/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(v);
+  const gst=/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v);
+  const ok=ST.idType==='pan'?pan:gst;
+  if(!ok){$('pan-err').classList.add('vis');$('id-row').classList.add('shake');setTimeout(()=>$('id-row').classList.remove('shake'),350);return;}
+  $('pan-err').classList.remove('vis');ST.identity=v;playDeep();
+  $('pan-chk').classList.add('open');
+  runCL([{id:'panc0',ms:650},{id:'panc1',ms:900},{id:'panc2',ms:750}],()=>{
+    setTimeout(()=>showScreen('s-handle'),400);
+  });
+}
+
+/* ── S5: HANDLE ── */
+function updateHPreview() {
+  const v=($('hndl-inp')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if($('hndl-inp')) $('hndl-inp').value=v;
+  const hEl=$('hp-h'),mEl=$('hp-m'),cEl=$('hp-c');
+  if(hEl) hEl.textContent=v||'????';
+  if(mEl) mEl.textContent=ST.model||'????';
+  if(cEl) cEl.textContent=ST.cityCode||'???';
+  /* Color the model portion */
+  if(mEl&&ST.modelColor) mEl.style.color=ST.modelColor;
+}
+
+function doHandle() {
+  const v=$('hndl-inp').value.toUpperCase().replace(/[^A-Z]/g,'');
+  if(v.length<2||v.length>8){$('hndl-err').classList.add('vis');return;}
+  $('hndl-err').classList.remove('vis');
+  ST.handle=v;ST.username=`${v}_${ST.model}_${ST.cityCode}`;
+  playDeep();showScreen('s-sub');
+}
+
+/* ── S6: SUBSCRIPTION ── */
+function doSubscribe() {
+  playSuccess();
+  setTimeout(()=>doReveal(),400);
+}
+
+/* ── S7: REVEAL ── */
+function doReveal() {
+  showScreen('s-reveal');
+  $('rb-city').textContent='✓ '+ST.city.toUpperCase();
+  const el=$('rev-un');el.innerHTML='';
+  const parts=[
+    {t:ST.handle,cls:'rv-h'},{t:'_',cls:''},{t:ST.model,cls:'rv-m'},
+    {t:'_',cls:''},{t:ST.cityCode,cls:'rv-c'}
+  ];
+  const chars=[];
+  parts.forEach(p=>[...p.t].forEach(c=>chars.push({c,cls:p.cls})));
+  let idx=0;
+  /* Color the model segment with its exact color */
+  function next() {
+    if(idx>=chars.length){
+      playSuccess();
+      const tag=$('sb-tag');tag.textContent=ST.username;tag.classList.add('vis');
+      $('dir-me-un').textContent=ST.username;
+      $('dir-me-mod').textContent=ST.modelName;
+      $('dir-me-mod').style.color=ST.modelColor;
+      $('self-meta').textContent=ST.username+' · '+getCurrentTime();
+      setTimeout(()=>{$('enter-btn').style.display='flex';},500);
+      return;
+    }
+    const {c,cls}=chars[idx];
+    const span=document.createElement('span');
+    span.className='c-anim'+(cls?' '+cls:'');
+    span.style.animationDelay=(idx*0.055)+'s';
+    if(cls==='rv-m'&&ST.modelColor) span.style.color=ST.modelColor;
+    span.textContent=c;el.appendChild(span);
+    playTick();idx++;setTimeout(next,75);
+  }
+  setTimeout(next,500);
+}
+
+function getCurrentTime() {
+  const n=new Date();
+  return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+}
+
+/* ── S8: HUB ── */
+function goHub() {
+  playDeep();
+  $('prog-row').classList.remove('vis');
+  $('sb-back').classList.remove('vis');
+  showScreen('s-hub');
+  switchTab('chat');
+  /* Set mode to BB, apply model color */
+  setMode('bb');
+  applyModelColor(ST.modelColor);
+  /* Seed the YOU message with model color */
+  const userColor=ST.modelColor||'#ffffff';
+  const seedOut=$('seed-out');
+  if(seedOut){ seedOut.style.color=userColor; seedOut.dataset.modelColor=userColor; }
+  /* Update dir-me card border to model color */
+  $('dir-me').style.borderColor=ST.modelColor;
+  updateCurrentColor();
+}
+
+/* ── TAB SWITCH ── */
+function switchTab(t) {
+  ['chat','dir'].forEach(x=>{
+    $('dtab-'+x).classList.remove('on');
+    $('tc-'+x).classList.remove('on');
+  });
+  $('dtab-'+t).classList.add('on');
+  $('tc-'+t).classList.add('on');
+  playClick();
+}
+
+/* ── ON-SCREEN KEYBOARD — hidden by default ── */
+let kbExpanded=false;
+function toggleKB() {
+  kbExpanded=!kbExpanded;
+  const kb=$('bb-kb');
+  const txt=$('kb-toggle-txt');
+  if(kbExpanded){
+    kb.classList.add('expanded');
+    txt.textContent='HIDE ON-SCREEN KEYBOARD';
+  } else {
+    kb.classList.remove('expanded');
+    txt.textContent='SHOW ON-SCREEN KEYBOARD';
+  }
+  playClick();
+}
+
+/* ── KEYBOARD KEY PRESS ── */
+function pressKey(keyEl,k) {
+  playDeep();
+  keyEl.classList.add('tapped');
+  setTimeout(()=>keyEl.classList.remove('tapped'),110);
+  const color=KC[k.toLowerCase()];
+  if(color){
+    const glow=keyEl.querySelector('.k-glow');
+    const letter=keyEl.querySelector('.k-letter');
+    if(glow){
+      glow.style.background=`radial-gradient(ellipse 120% 110% at 50% 50%,${color}50 0%,${color}28 45%,transparent 70%)`;
+      glow.style.boxShadow=`inset 0 0 0 1.5px ${color}99`;
+    }
+    keyEl.style.borderColor=color+'aa';
+    keyEl.style.boxShadow=`0 0 10px ${color}55,0 0 22px ${color}22`;
+    keyEl.classList.add('glowing');
+    if(letter){ letter.style.color='#fff';letter.style.textShadow=`0 0 9px ${color},0 0 18px ${color}66`; }
+    setTimeout(()=>{
+      keyEl.classList.remove('glowing');keyEl.style.borderColor='';keyEl.style.boxShadow='';
+      if(glow){glow.style.background='';glow.style.boxShadow='';}
+      if(letter){letter.style.color='';letter.style.textShadow='';}
+    },380);
+  }
+  if(ST.screen!=='s-hub') return;
+  const activeTab=document.querySelector('.dtab.on')?.id?.replace('dtab-','');
+  if(activeTab==='dir') return;
+  if(k==='backspace'){ compTxt=compTxt.slice(0,-1); }
+  else if(k==='enter'){ sendMsg();return; }
+  else if(k===' '){ compTxt+=' '; }
+  else if(k==='shift'){ shiftOn=!shiftOn;return; }
+  else if(['alt','sym','emoji'].includes(k)){ return; }
+  else { compTxt+=shiftOn?k.toUpperCase():k;shiftOn=false; }
+  renderCompose();
+}
+
+/* ── RENDER COMPOSE ── */
+function renderCompose() {
+  const el=$('compose-txt');
+  const displayColor=appMode==='mono'?'#b0b0b0':currentColor;
+  el.style.color=displayColor;
+  el.innerHTML='';
+  if(compTxt){ el.appendChild(document.createTextNode(compTxt)); }
+  const cur=document.createElement('span');
+  cur.className='caret';
+  cur.style.backgroundColor=displayColor;
+  el.appendChild(cur);
+  const who=$('tp-who');
+  if(who){
+    const model=getCurrentModel();
+    const displayName=currentMember==='YOU'?(ST.username||'YOU'):currentMember;
+    who.textContent=displayName+(model?' · '+model:'');
+  }
+}
+
+/* ── SEND MESSAGE ── */
+function sendMsg() {
+  if(!compTxt.trim()) return;
+  playSuccess();
+  const history=$('chat-history');
+  const now=new Date();
+  const div=document.createElement('div');
+  const msgClass=currentMember==='YOU'?'out':'in';
+  div.className='chat-msg '+msgClass;
+  const model=getCurrentModel();
+  const mappedColor=COLOR_MAP[model];
+  const isOthers=(appMode==='bb')&&(model&&!COLOR_MAP[model]);
+  let msgHTML=compTxt.replace(/</g,'&lt;').replace(/\[bhai\]/gi,'<span class="bhai">[bhai]</span>');
+  const time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const whoLabel=currentMember==='YOU'?(ST.username||'YOU'):currentMember;
+  let bblHTML;
+  if(isOthers){
+    bblHTML=`<div class="chat-bbl others-bbl">${msgHTML}</div>`;
+  } else {
+    const displayColor=appMode==='mono'?'#b0b0b0':(mappedColor||'#ffffff');
+    bblHTML=`<div class="chat-bbl" style="color:${displayColor};" data-model-color="${mappedColor||'#ffffff'}">${msgHTML}</div>`;
+  }
+  div.innerHTML=`<div class="chat-who">${whoLabel} · ${time}</div>${bblHTML}`;
+  history.appendChild(div);
+  history.scrollTop=history.scrollHeight;
+  compTxt='';renderCompose();
+}
+
+/* ── MEMBER SELECTOR ── */
+document.querySelectorAll('.mem-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.mem-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMember=btn.dataset.member;
+    updateCurrentColor();
+    playClick();
+  });
+});
+
+/* ── PHYSICAL KEYBOARD ── */
+document.addEventListener('keydown',e=>{
+  if(ST.screen!=='s-hub') return;
+  const activeTab=document.querySelector('.dtab.on')?.id?.replace('dtab-','');
+  if(activeTab==='dir') return;
+  const k=e.key===' '?' ':e.key.toLowerCase();
+  const el=document.querySelector(`.key[data-k="${CSS.escape(k)}"]`)
+    ||(k==='backspace'?document.querySelector('.key[data-k="backspace"]'):null)
+    ||(k==='enter'?document.querySelector('.key[data-k="enter"]'):null);
+  if(el||['backspace','enter',' '].includes(k)){
+    e.preventDefault();if(el) pressKey(el,k);
+    else {
+      if(k==='backspace'){compTxt=compTxt.slice(0,-1);}
+      else if(k==='enter'){sendMsg();}
+      else if(k===' '){compTxt+=' ';}
+      renderCompose();
+    }
+  }
+});
+
+/* ── BIND TOUCH/CLICK ON KEYS ── */
+document.querySelectorAll('.key').forEach(k=>{
+  const v=k.dataset.k;if(!v) return;
+  k.addEventListener('touchstart',e=>{e.preventDefault();pressKey(k,v);},{passive:false});
+  k.addEventListener('mousedown',e=>{e.preventDefault();pressKey(k,v);});
+});
+
+/* ── STATS RIBBON — simulated live increment ── */
+let members=2847, cities=47;
+setInterval(()=>{
+  if(Math.random()<0.12){ members++;$('stat-members').textContent=members.toLocaleString('en-IN'); }
+},8000);
+</script>
+</body>
+</html>
